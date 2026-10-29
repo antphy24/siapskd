@@ -1,16 +1,20 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
         content="Platform latihan SKD (Seleksi Kompetensi Dasar) - TWK, TIU, dan TKP dengan mode Learning & Test">
-    <meta name="theme-color" content="#3b82f6">
+    <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#12161d" media="(prefers-color-scheme: dark)">
 
     <title>SiapSKD - Platform Latihan CAT CPNS</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
+    <script>
+        try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+    </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
     <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" as="script">
 
@@ -23,18 +27,19 @@
 
       gtag('config', 'G-4SQWDV85TD');
     </script>
-  <script type="module" crossorigin src="/assets/index-FPmd7OGZ.js"></script>
+  <script type="module" crossorigin src="/assets/main-BxbgIwYS.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-DK3Fl9T5.js">
   <link rel="modulepreload" crossorigin href="/assets/constants-AZjBsbNL.js">
   <link rel="modulepreload" crossorigin href="/assets/storage-CBioznDW.js">
-  <link rel="modulepreload" crossorigin href="/assets/components-myr1us16.js">
-  <link rel="modulepreload" crossorigin href="/assets/state-BE623tI2.js">
-  <link rel="modulepreload" crossorigin href="/assets/tiers-Dk6BAAYH.js">
+  <link rel="modulepreload" crossorigin href="/assets/components-BwIgmB2N.js">
+  <link rel="modulepreload" crossorigin href="/assets/state-Bk8pjw9M.js">
   <link rel="modulepreload" crossorigin href="/assets/supabase-client-pk60BGne.js">
-  <link rel="modulepreload" crossorigin href="/assets/reportDialog-DvkGxszD.js">
-  <link rel="modulepreload" crossorigin href="/assets/preload-helper-64RaTe7X.js">
-  <link rel="modulepreload" crossorigin href="/assets/engine-Cmi-LISm.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-DWUnhtQb.css">
+  <link rel="modulepreload" crossorigin href="/assets/tiers-Dk6BAAYH.js">
+  <link rel="modulepreload" crossorigin href="/assets/reportDialog-CLQvLwb7.js">
+  <link rel="modulepreload" crossorigin href="/assets/answerSheet-B2JKJAYt.js">
+  <link rel="modulepreload" crossorigin href="/assets/engine-C2nWJ4IU.js">
+  <link rel="modulepreload" crossorigin href="/assets/test-gIjfl1iF.js">
+  <link rel="stylesheet" crossorigin href="/assets/style-Y8ILw8Sh.css">
 </head>
 
 <body>
@@ -56,10 +61,9 @@
     <div class="app-container">
 
         <header class="app-header">
-            <div class="header-top-bar flex flex-row justify-between items-center w-full py-3 px-4">
-                <!-- Left Column: Logo -->
-                <div class="nav-logo-container" data-action="show-menu" style="cursor: pointer;" aria-label="SiapSKD Beranda">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 100" class="brand-logo-svg">
+            <div class="app-header-inner">
+                <button class="nav-logo-container" type="button" data-action="show-menu" aria-label="SiapSKD, ke beranda">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 100" class="brand-logo-svg" role="img" aria-label="SiapSKD">
                         <defs>
                             <linearGradient id="pathGradient" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" stop-color="#1D4ED8"/>
@@ -82,32 +86,35 @@
 
                         <text x="100" y="66" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" letter-spacing="-0.5">
                             <tspan font-weight="400" font-size="46" fill="url(#pathGradient)">Siap</tspan>
-                            <tspan font-weight="700" font-size="46" fill="url(#goalGradient)">SKD</tspan>
+                            <tspan class="wordmark-skd" font-weight="700" font-size="46" fill="url(#goalGradient)">SKD</tspan>
                         </text>
                     </svg>
-                </div>
+                </button>
 
-                <!-- Right Column: User Controls & Dynamic Avatar Dropdown -->
-                <div class="header-controls flex flex-row items-center gap-3">
-                    <!-- Daily Streak Container -->
-                    <div id="daily-streak-container" style="display: none;" title="Daily Streak"></div>
-                    <button id="theme-toggle" class="icon-btn theme-toggle-btn" aria-label="Toggle dark mode" type="button">
+                <nav id="main-nav" class="main-nav" aria-label="Navigasi utama">
+                    <button class="nav-link-btn" type="button" data-action="show-menu">Beranda</button>
+                    <button class="nav-link-btn" type="button" data-action="show-progress">Progres</button>
+                    <button class="nav-link-btn" type="button" data-action="show-bookmarks">Bookmark</button>
+                    <button class="nav-link-btn upgrade-nav-btn" type="button" data-action="show-upgrade">Upgrade</button>
+                </nav>
+
+                <nav id="landing-nav" class="main-nav landing-nav" aria-label="Navigasi halaman">
+                    <a class="nav-link-btn" href="#lp-skd">Tentang SKD</a>
+                    <a class="nav-link-btn" href="#lp-fitur">Fitur</a>
+                    <a class="nav-link-btn" href="#lp-harga">Harga</a>
+                    <a class="nav-link-btn" href="#lp-faq">FAQ</a>
+                </nav>
+
+                <div class="header-controls">
+                    <div id="daily-streak-container" class="hidden" title="Hari berturut-turut"></div>
+                    <button id="theme-toggle" class="icon-btn theme-toggle-btn" aria-label="Ganti tema terang/gelap" type="button">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="monochromatic-svg">
                             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
                         </svg>
                     </button>
-                    <!-- Auth Actions dynamic container -->
                     <div id="auth-controls" class="auth-controls"></div>
                 </div>
             </div>
-
-            <!-- Secondary Navigation Row -->
-            <nav id="main-nav" class="secondary-nav-row flex flex-row items-center gap-6 overflow-x-auto whitespace-nowrap px-4 py-2 border-b border-slate-700/50 hide-scrollbar">
-                <button class="nav-link-btn text-blue-500 font-semibold transition-colors" type="button" data-action="show-menu">Beranda</button>
-                <button class="nav-link-btn text-sm font-medium text-slate-400 hover:text-white transition-colors" type="button" data-action="show-progress">Progres</button>
-                <button class="nav-link-btn text-sm font-medium text-slate-400 hover:text-white transition-colors" type="button" data-action="show-bookmarks">Bookmark</button>
-                <button class="nav-link-btn upgrade-nav-btn text-sm font-medium text-slate-400 hover:text-white transition-colors" type="button" data-action="show-upgrade">Upgrade</button>
-            </nav>
         </header>
 
         <!-- AUTH MODAL -->
@@ -147,353 +154,256 @@
 
         <!-- LANDING SCREEN -->
         <div id="landing-screen" class="view hidden">
-            <!-- Hero Section -->
-            <section class="hero-section">
-                <div class="landing-container hero-container">
-                    <div class="hero-content">
-                        <div class="hero-trust-badge">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="badge-icon icon-pulse"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-                            <span>15.000+ Soal HOTS Telah Dikerjakan Minggu Ini</span>
+            <section class="lp-hero" aria-labelledby="lp-hero-title">
+                <div class="lp-wrap lp-hero-grid">
+                    <div class="lp-hero-copy">
+                        <p class="lp-kicker">Persiapan SKD CPNS</p>
+                        <h1 id="lp-hero-title">Latihan SKD dengan pembahasan di setiap soal.</h1>
+                        <p class="lp-sub">Kerjakan soal TWK, TIU, dan TKP, lihat pembahasannya langsung, dan pantau akurasimu terhadap ambang batas.</p>
+                        <div class="lp-cta">
+                            <button id="hero-primary-cta" class="primary-btn" type="button">Coba 5 soal gratis</button>
+                            <button id="btn-tier-free" class="secondary-btn" type="button">Daftar akun gratis</button>
                         </div>
-                        <span class="hero-eyebrow">Persiapan SKD CPNS 2026</span>
-                        <h1>Jadwal CPNS 2026 Bisa Rilis Kapan Saja.<br><span class="hero-highlight">90% Peserta Gagal Karena Menunda-nunda Persiapan.</span></h1>
-                        <p class="hero-subtitle">Mulai curi start hari ini. Latihan ribuan soal HOTS & FR terbaru dengan simulasi CAT yang 100% mirip BKN dan bebas lag.</p>
-                        <div class="hero-cta-group">
-                            <button id="hero-primary-cta" class="primary-btn landing-cta-btn premium-btn-accent" type="button">Coba 5 Soal Gratis (Tanpa Login)</button>
-                            <button id="hero-secondary-cta" class="secondary-btn landing-cta-btn" type="button">Masuk / Daftar</button>
+                        <p class="lp-cta-note">Coba tanpa login. Akun gratis memberi 40 soal per hari.</p>
+                    </div>
+
+                    <div class="lp-hero-sample">
+                        <div class="panel lp-sample" data-module="twk">
+                            <div class="lp-sample-head"><span class="module-tag">TWK</span><span>Contoh soal</span></div>
+                            <p id="lp-sample-question" class="question-text"></p>
+                            <div id="lp-sample-options" class="options-grid" role="radiogroup" aria-labelledby="lp-sample-question"></div>
+                            <div id="lp-sample-feedback" class="feedback-area hidden" aria-live="polite"></div>
+                        </div>
+                        <div class="instant-picker-container">
+                            <p class="instant-picker-label">Lanjut 5 soal gratis, pilih modul:</p>
+                            <div class="instant-picker-buttons">
+                                <button class="instant-picker-btn twk" type="button" data-module="twk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="monochromatic-svg btn-icon" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>TWK</button>
+                                <button class="instant-picker-btn tiu" type="button" data-module="tiu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="monochromatic-svg btn-icon" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A5 5 0 0 0 8 8c0 1 .5 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/></svg>TIU</button>
+                                <button class="instant-picker-btn tkp" type="button" data-module="tkp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="monochromatic-svg btn-icon" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>TKP</button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Simulasi Instan Section -->
-            <section class="hook-section">
-                <div class="landing-container">
-                    <div class="section-header">
-                        <span class="section-eyebrow">SIMULASI INSTAN</span>
-                        <h2>Pengalaman CAT Standar BKN. Coba Langsung Secara Gratis.</h2>
-                    </div>
-                    <div class="hook-features-grid">
-                        <div class="hook-feature-card">
-                            <div class="hook-feature-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="saas-icon"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                            </div>
-                            <h3>Anti-Lag & Tanpa Loading</h3>
-                            <p>Klik dan langsung fokus kerjakan soal tanpa hambatan.</p>
-                        </div>
-                        <div class="hook-feature-card">
-                            <div class="hook-feature-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="saas-icon"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
-                            </div>
-                            <h3>100% Sesuai Kisi-Kisi BKN</h3>
-                            <p>Hanya soal esensial TWK, TIU, dan TKP standar terbaru.</p>
-                        </div>
-                        <div class="hook-feature-card">
-                            <div class="hook-feature-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="saas-icon"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                            </div>
-                            <h3>Pembahasan Instan</h3>
-                            <p>Langsung dapatkan kunci jawaban dan trik pengerjaan komprehensif.</p>
+            <section id="lp-skd" class="lp-section alt" aria-labelledby="lp-skd-title">
+                <div class="lp-wrap">
+                    <h2 id="lp-skd-title">Seperti apa SKD?</h2>
+                    <p class="lp-lead">Seleksi Kompetensi Dasar dikerjakan di komputer dengan sistem CAT: 110 soal dalam 100 menit. Ketiga tes punya nilai ambang batas masing-masing, dan semuanya harus terlewati.</p>
+                    <div class="lp-format">
+                        <div data-module="twk"><span class="module-tag">TWK</span><h3>Tes Wawasan Kebangsaan</h3><dl><dt>Jumlah soal</dt><dd>30</dd><dt>Nilai maksimal</dt><dd>150</dd><dt>Ambang batas</dt><dd>65</dd></dl></div>
+                        <div data-module="tiu"><span class="module-tag">TIU</span><h3>Tes Inteligensia Umum</h3><dl><dt>Jumlah soal</dt><dd>35</dd><dt>Nilai maksimal</dt><dd>175</dd><dt>Ambang batas</dt><dd>80</dd></dl></div>
+                        <div data-module="tkp"><span class="module-tag">TKP</span><h3>Tes Karakteristik Pribadi</h3><dl><dt>Jumlah soal</dt><dd>45</dd><dt>Nilai maksimal</dt><dd>225</dd><dt>Ambang batas</dt><dd>166</dd></dl></div>
+                        <div class="lp-format-bar" aria-hidden="true">
+                            <div class="comp-bar"><span class="comp-twk lp-flex-30"></span><span class="comp-tiu lp-flex-35"></span><span class="comp-tkp lp-flex-45"></span></div>
                         </div>
                     </div>
-                    <!-- Mini Module Selectors for Instant Start -->
-                    <div class="instant-picker-container">
-                        <p class="instant-picker-label">Pilih modul uji coba untuk memulai:</p>
-                        <div class="instant-picker-buttons">
-                            <button class="instant-picker-btn twk" data-module="twk">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-                                TWK (Wawasan Kebangsaan)
-                            </button>
-                            <button class="instant-picker-btn tiu" data-module="tiu">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A5 5 0 0 0 8 8c0 1 .5 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/></svg>
-                                TIU (Inteligensia Umum)
-                            </button>
-                            <button class="instant-picker-btn tkp" data-module="tkp">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
-                                TKP (Karakteristik Pribadi)
-                            </button>
-                        </div>
+                    <p class="lp-fineprint">Ambang batas untuk formasi umum. Nilainya ditetapkan KemenPAN-RB dan bisa berubah setiap tahun.</p>
+                </div>
+            </section>
+
+            <section id="lp-fitur" class="lp-section" aria-labelledby="lp-fitur-title">
+                <div class="lp-wrap">
+                    <h2 id="lp-fitur-title">Yang kamu dapat di SiapSKD</h2>
+                    <div class="lp-features">
+                        <article class="lp-feature">
+                            <div class="lp-feature-copy">
+                                <h3>Smart Mix menyusun soal untukmu</h3>
+                                <p>Setiap sesi dirangkai dari riwayatmu: soal yang pernah salah muncul lagi pada jadwal yang tepat, topik terlemahmu dapat porsi lebih, dan sisanya soal baru.</p>
+                                <ul><li>Setiap soal diberi alasan mengapa ia muncul</li><li>Di paket Pro, tingkat kesulitan ikut menyesuaikan kemampuanmu</li></ul>
+                            </div>
+                            <div class="lp-shot lp-shot-smartmix" aria-hidden="true">
+                                <div class="lp-shot-row"><span>Sesi latihan TIU, 15 soal</span><span class="module-tag module-tag--tiu">TIU</span></div>
+                                <ul class="lp-smart-list">
+                                    <li><span class="smart-reason-badge is-review">Ulangan, kamu salah 4 hari lalu</span><span>Deret angka</span></li>
+                                    <li><span class="smart-reason-badge is-weak">Topik lemah: Silogisme (44%)</span><span>Silogisme</span></li>
+                                    <li><span class="smart-reason-badge is-weak">Topik lemah: Deret angka (42%)</span><span>Deret angka</span></li>
+                                    <li><span class="smart-reason-badge is-new">Soal baru</span><span>Analogi</span></li>
+                                </ul>
+                                <p class="lp-smart-summary">Sesi ini: 4 soal ulangan, 6 dari topik lemah, dan 5 soal baru.</p>
+                            </div>
+                        </article>
+                        <article class="lp-feature">
+                            <div class="lp-feature-copy">
+                                <h3>Pembahasan setelah setiap jawaban</h3>
+                                <p>Di mode belajar, kamu langsung tahu jawaban yang benar dan alasannya, termasuk mengapa pilihan lain kurang tepat.</p>
+                                <ul><li>Tanpa timer, cocok untuk memahami materi</li><li>Simpan soal sulit ke bookmark untuk diulang</li></ul>
+                            </div>
+                            <div class="lp-shot" data-module="tiu" aria-hidden="true">
+                                <div class="lp-shot-row"><span>2, 6, 12, 20, 30, …</span><span class="module-tag">TIU</span></div>
+                                <div class="options-grid">
+                                    <div class="option-btn incorrect"><span class="option-letter">A</span><span class="option-btn-content"><span class="option-text">40</span><span class="option-note">Pilihanmu</span></span></div>
+                                    <div class="option-btn correct"><span class="option-letter">B</span><span class="option-btn-content"><span class="option-text">42</span><span class="option-note">Jawaban benar</span></span></div>
+                                </div>
+                                <div class="feedback-area"><p>Selisihnya 4, 6, 8, 10, lalu 12. Jadi 30 + 12 = 42.</p></div>
+                            </div>
+                        </article>
+                        <article class="lp-feature">
+                            <div class="lp-feature-copy">
+                                <h3>Tes berwaktu dan try out seperti CAT</h3>
+                                <p>Latih kecepatanmu dengan timer, tandai soal yang meragukan, dan pindah soal lewat lembar jawaban.</p>
+                                <ul><li>Try out lengkap 110 soal dalam 100 menit</li><li>Satu paket try out gratis untuk akun gratis</li></ul>
+                            </div>
+                            <div class="lp-shot" aria-hidden="true">
+                                <div class="lp-shot-row"><span>Lembar jawaban</span><span class="timer-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="monochromatic-svg timer-icon"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="num">54:12</span></span></div>
+                                <div class="question-grid">
+                                    <span class="question-item is-answered">1</span><span class="question-item is-answered">2</span><span class="question-item is-answered">3</span><span class="question-item is-flagged">4</span><span class="question-item is-answered">5</span><span class="question-item is-answered">6</span><span class="question-item is-answered">7</span><span class="question-item is-answered">8</span><span class="question-item is-flagged">9</span><span class="question-item is-answered">10</span><span class="question-item is-answered">11</span><span class="question-item is-answered">12</span><span class="question-item is-answered current">13</span><span class="question-item ">14</span><span class="question-item ">15</span><span class="question-item ">16</span><span class="question-item ">17</span><span class="question-item ">18</span><span class="question-item ">19</span><span class="question-item ">20</span>
+                                </div>
+                                <div class="question-grid-legend"><span><i class="lg-answered"></i>Terjawab</span><span><i class="lg-flagged"></i>Ragu</span><span><i></i>Belum dijawab</span></div>
+                            </div>
+                        </article>
+                        <article class="lp-feature">
+                            <div class="lp-feature-copy">
+                                <h3>Tahu seberapa dekat dengan ambang batas</h3>
+                                <p>Setiap modul menunjukkan akurasimu dibandingkan ambang batas, jadi kamu tahu bagian mana yang perlu dilatih lebih banyak.</p>
+                                <ul><li>Riwayat latihan tersimpan di akunmu</li><li>Paket Pro menambahkan analisis topik lemah dan kecepatan</li></ul>
+                            </div>
+                            <div class="lp-shot lp-shot-progress" aria-hidden="true">
+                                <div class="module-row--twk"><div class="score-line"><span><span class="module-tag">TWK</span> Akurasi <b class="num">56,0%</b></span><span class="pg-status is-pass">Lolos ambang batas</span></div><div class="pg-bar"><span class="pg-bar-fill lp-w-56"></span><span class="pg-bar-marker lp-pg-twk"></span></div></div>
+                                <div class="module-row--tiu"><div class="score-line"><span><span class="module-tag">TIU</span> Akurasi <b class="num">38,7%</b></span><span class="pg-status is-near">Hampir lolos</span></div><div class="pg-bar"><span class="pg-bar-fill lp-w-39"></span><span class="pg-bar-marker lp-pg-tiu"></span></div></div>
+                                <div class="module-row--tkp"><div class="score-line"><span><span class="module-tag">TKP</span> Akurasi <b class="num">75,2%</b></span><span class="pg-status is-pass">Lolos ambang batas</span></div><div class="pg-bar"><span class="pg-bar-fill lp-w-75"></span><span class="pg-bar-marker lp-pg-tkp"></span></div></div>
+                            </div>
+                        </article>
                     </div>
                 </div>
             </section>
 
-            <!-- Teknologi & Fitur Section -->
-            <section class="why-us-section">
-                <div class="landing-container">
-                    <div class="section-header">
-                        <span class="section-eyebrow">TEKNOLOGI & FITUR</span>
-                        <h2>Fitur Cerdas untuk Tingkatkan Peluang Lolosmu.</h2>
+            <section id="lp-harga" class="lp-section alt" aria-labelledby="lp-harga-title">
+                <div class="lp-wrap">
+                    <h2 id="lp-harga-title">Harga</h2>
+                    <p class="lp-lead">Mulai gratis. Upgrade ke Pro kalau kamu butuh latihan tanpa batas, soal HOTS, dan semua paket try out.</p>
+                    <div class="lp-plans">
+                        <div class="lp-plan">
+                            <div><h3>Gratis</h3><p class="lp-price">Rp0</p><p class="lp-plan-note">Untuk latihan rutin setiap hari.</p></div>
+                            <dl>
+                                <div><dt>Soal per hari</dt><dd>40</dd></div>
+                                <div><dt>Tingkat soal</dt><dd>Dasar dan menengah</dd></div>
+                                <div><dt>Smart Mix</dt><dd>Ulangan dan topik lemah</dd></div>
+                                <div><dt>Try out</dt><dd>1 paket</dd></div>
+                                <div><dt>Bookmark</dt><dd>10 soal</dd></div>
+                                <div><dt>Analisis kelemahan</dt><dd class="muted">Tidak termasuk</dd></div>
+                                <div><dt>Iklan</dt><dd class="muted">Ada</dd></div>
+                            </dl>
+                            <button id="btn-tier-free-plan" class="secondary-btn lp-signup-btn" type="button">Daftar gratis</button>
+                        </div>
+                        <div class="lp-plan">
+                            <div><h3>Pro 30 hari</h3><p class="lp-price">Rp49.000</p><p class="lp-plan-note">Sekitar Rp1.600 per hari.</p></div>
+                            <dl>
+                                <div><dt>Soal per hari</dt><dd>Tanpa batas</dd></div>
+                                <div><dt>Tingkat soal</dt><dd>Termasuk HOTS</dd></div>
+                                <div><dt>Smart Mix</dt><dd>Plus kesulitan adaptif</dd></div>
+                                <div><dt>Try out</dt><dd>Semua paket</dd></div>
+                                <div><dt>Bookmark</dt><dd>Tanpa batas</dd></div>
+                                <div><dt>Analisis kelemahan</dt><dd>Termasuk</dd></div>
+                                <div><dt>Iklan</dt><dd>Tanpa iklan</dd></div>
+                            </dl>
+                            <button id="btn-tier-pro-30" class="secondary-btn" type="button">Pilih 30 hari</button>
+                        </div>
+                        <div class="lp-plan is-featured">
+                            <span class="lp-plan-badge">Paling hemat</span>
+                            <div><h3>Pro 90 hari</h3><p class="lp-price">Rp129.000</p><p class="lp-plan-note">Sekitar Rp1.430 per hari.</p></div>
+                            <dl>
+                                <div><dt>Soal per hari</dt><dd>Tanpa batas</dd></div>
+                                <div><dt>Tingkat soal</dt><dd>Termasuk HOTS</dd></div>
+                                <div><dt>Smart Mix</dt><dd>Plus kesulitan adaptif</dd></div>
+                                <div><dt>Try out</dt><dd>Semua paket</dd></div>
+                                <div><dt>Bookmark</dt><dd>Tanpa batas</dd></div>
+                                <div><dt>Analisis kelemahan</dt><dd>Termasuk</dd></div>
+                                <div><dt>Iklan</dt><dd>Tanpa iklan</dd></div>
+                            </dl>
+                            <button id="btn-tier-pro-90" class="primary-btn" type="button">Pilih 90 hari</button>
+                        </div>
                     </div>
-                    <div class="why-us-grid">
-                        <div class="why-us-card">
-                            <div class="why-us-card-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="saas-icon"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="m5 3 1 2.5L8.5 6 6 7 5 9.5 4 7 1.5 6 4 5.5z"/><path d="m19 17 1 2.5 2.5.5-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg>
-                            </div>
-                            <h3>SmartMix: Hajar Titik Lemahmu</h3>
-                            <p>Sistem kami mendeteksi materi yang belum kamu kuasai dan memberikan soal berulang (spaced repetition) hingga kamu benar-benar paham. Belajar lebih efektif, tidak lagi menebak acak.</p>
-                        </div>
-                        <div class="why-us-card">
-                            <div class="why-us-card-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="saas-icon"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                            </div>
-                            <h3>Latihan Fleksibel Kapan Saja</h3>
-                            <p>Curi waktu belajar di sela kesibukanmu. Atur sendiri jumlah soal yang ingin dikerjakan. Pilih Learning Mode (pembahasan instan per soal) atau Test Mode (dengan waktu).</p>
-                        </div>
-                        <div class="why-us-card premium-card">
-                            <div class="why-us-card-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="saas-icon"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                            </div>
-                            <h3>Simulasi Try Out Full BKN <span class="premium-badge">Premium</span></h3>
-                            <p>Uji kesiapan mentalmu dengan simulasi penuh 110 soal dalam 100 menit. Format, passing grade, dan sistem penilaian dirancang sama persis dengan CAT CPNS sesungguhnya.</p>
-                        </div>
+                    <p class="lp-pay-note">Pembayaran sekali bayar melalui Midtrans. Pro aktif otomatis setelah pembayaran terkonfirmasi.</p>
+                </div>
+            </section>
+
+            <section id="lp-faq" class="lp-section" aria-labelledby="lp-faq-title">
+                <div class="lp-wrap">
+                    <h2 id="lp-faq-title">Pertanyaan umum</h2>
+                    <div class="lp-faq">
+                        <details open><summary>Apakah soalnya sesuai kisi-kisi SKD?</summary><p>Soal disusun mengikuti kisi-kisi TWK, TIU, dan TKP, dari tingkat dasar sampai HOTS. Setiap soal ditinjau sebelum ditampilkan, dan kamu bisa melaporkan soal yang keliru langsung dari halaman latihan.</p></details>
+                        <details><summary>Bagaimana Smart Mix memilih soal?</summary><p>Smart Mix membaca riwayat jawabanmu. Soal yang pernah salah muncul lagi setelah 1 hari, lalu 3, 7, dan 14 hari selama kamu menjawabnya benar. Topik dengan akurasi di bawah 70% mendapat porsi lebih, dan sisanya soal yang belum pernah kamu kerjakan. Di paket Pro, tingkat kesulitan ikut menyesuaikan kemampuanmu di setiap topik.</p></details>
+                        <details><summary>Apa bedanya akun gratis dan Pro?</summary><p>Akun gratis mendapat 40 soal per hari tingkat dasar dan menengah, satu paket try out, dan 10 bookmark. Pro membuka latihan tanpa batas, soal HOTS, Smart Mix dengan kesulitan adaptif, semua paket try out, analisis kelemahan, dan tanpa iklan.</p></details>
+                        <details><summary>Bisa dipakai di HP?</summary><p>Bisa. SiapSKD berjalan di browser HP maupun laptop, tanpa perlu memasang aplikasi.</p></details>
+                        <details><summary>Bagaimana cara membayar?</summary><p>Pembayaran diproses oleh Midtrans. Setelah pembayaran terkonfirmasi, paket Pro aktif otomatis di akunmu.</p></details>
+                        <details><summary>Apa yang terjadi setelah masa Pro habis?</summary><p>Akunmu kembali ke paket gratis. Riwayat latihanmu tetap tersimpan.</p></details>
                     </div>
                 </div>
             </section>
 
-            <!-- Testimonial Section -->
-            <section class="testimonial-section">
-                <div class="landing-container">
-                    <div class="section-header">
-                        <span class="section-eyebrow">KATA MEREKA</span>
-                        <h2>Pengalaman nyata dari mereka yang sudah mencoba simulasi SiapSKD.</h2>
-                    </div>
-                    <div class="testimonial-grid">
-                        <div class="testimonial-card">
-                            <p class="testimonial-text">"Tampilannya persis banget sama simulasi CAT BKN! Latihannya bikin mental siap dan anti-lag pas ngerjain soal TKP yang teksnya panjang-panjang."</p>
-                            <div class="testimonial-author">– Dimas P. (Target Kemenkumham)</div>
-                        </div>
-                        <div class="testimonial-card">
-                            <p class="testimonial-text">"Udah nyoba platform lain tapi sering loading. Di SiapSKD beneran klik langsung ganti soal. Ngebantu banget buat manajemen waktu tes."</p>
-                            <div class="testimonial-author">– Siska - Fresh Graduate</div>
-                        </div>
-                        <div class="testimonial-card">
-                            <p class="testimonial-text">"Soal HOTS dan FR-nya berasa kayak ujian beneran. Fitur SmartMix beneran maksa kita buat hajar titik lemah."</p>
-                            <div class="testimonial-author">– Rizky_99 (Pejuang Pemda)</div>
-                        </div>
-                    </div>
+            <section class="lp-section alt lp-closing" aria-labelledby="lp-closing-title">
+                <div class="lp-wrap">
+                    <h2 id="lp-closing-title">Mulai dari satu soal.</h2>
+                    <p class="lp-lead">Coba 5 soal tanpa login dan lihat sendiri pembahasannya.</p>
+                    <div class="lp-cta"><button id="btn-tier-guest" class="primary-btn" type="button">Coba 5 soal gratis</button></div>
                 </div>
             </section>
 
-            <!-- Pricing Section -->
-            <section class="pricing-section">
-                <div class="landing-container">
-                    <div class="section-header">
-                        <span class="section-eyebrow">HARGA & PAKET</span>
-                        <h2>Investasi Cerdas untuk Masa Depanmu.</h2>
-                        <div class="pricing-warning">Amankan Harga Early Bird Sebelum Harga Kembali Normal.</div>
-                        <div class="pricing-timer" id="early-bird-timer">48:00:00</div>
-                        <p class="section-copy">Pilih paket persiapan terbaik untuk mengamankan NIP impianmu.</p>
-                    </div>
-                    <div class="pricing-grid">
-                        <!-- Free Tier -->
-                        <div class="pricing-card free-tier">
-                            <div class="pricing-card-header">
-                                <h3>Free</h3>
-                                <div class="price">Rp 0</div>
-                                <p class="pricing-subtitle">Akses esensial untuk membangun konsistensi belajar harian.</p>
-                            </div>
-                            <ul class="pricing-features">
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Mode Latihan & Simulasi Berwaktu
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Penjelasan Lengkap (Halaman Skor)
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-cross-icon"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                                    Bank Soal Tanpa Batas (Dibatasi 40 Soal/Hari)
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-cross-icon"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                                    Smart Mix Lengkap (Hanya Basic/Intermediate)
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-cross-icon"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                                    Akses Semua Try Out (Hanya 1 Paket Gratis)
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-cross-icon"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                                    Bookmark Tanpa Batas (Maksimal 10)
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-cross-icon"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                                    Papan Peringkat Nasional (Hanya Top 3)
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-cross-icon"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                                    Bank Soal HOTS & Advanced
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-cross-icon"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                                    Analitik Titik Lemah & Kecepatan
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-cross-icon"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                                    Bebas Iklan Banner & Watermark
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-cross-icon"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                                    Prioritas Update Soal FR (Field Report) Hingga Tes
-                                </li>
-                            </ul>
-                            <button id="btn-tier-free" class="pricing-btn-action ghost-btn-style" type="button">Daftar Akun Gratis</button>
-                        </div>
-
-                        <!-- Pro 30 Hari Tier -->
-                        <div class="pricing-card premium-tier">
-                            <div class="pricing-card-header">
-                                <h3>Pro - 30 Hari</h3>
-                                <div class="price-strikethrough">Rp 89.000</div>
-                                <div class="price">Rp 49.000</div>
-                                <p class="pricing-subtitle" style="font-weight: 600; color: var(--success); margin-bottom: 8px;">(Hanya Rp1.600-an per hari)</p>
-                                <p class="pricing-subtitle">Fokus intensif sebulan penuh untuk mendongkrak skor SKD.</p>
-                            </div>
-                            <ul class="pricing-features">
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Mode Latihan & Simulasi Berwaktu
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Penjelasan Lengkap (Halaman Skor)
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Bank Soal Tanpa Batas (Unlimited)
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Smart Mix Lengkap (Termasuk HOTS)
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Akses Semua Paket Try Out
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Bookmark Tanpa Batas (Unlimited)
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Papan Peringkat Nasional (Full Detail)
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Bank Soal HOTS & Advanced
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Analitik Titik Lemah & Kecepatan
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Bebas Iklan Banner & Watermark
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-cross-icon"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                                    Prioritas Update Soal FR (Field Report) Hingga Tes
-                                </li>
-                            </ul>
-                            <button id="btn-tier-pro-30" class="pricing-btn-action primary-btn-style" type="button">Upgrade Pro 30 Hari</button>
-                        </div>
-
-                        <!-- Pro 90 Hari Tier -->
-                        <div class="pricing-card premium-tier premium-glow-card">
-                            <div class="pricing-badge-popular">PALING HEMAT</div>
-                            <div class="pricing-card-header">
-                                <h3>Pro - 90 Hari</h3>
-                                <div class="price-strikethrough">Rp 249.000</div>
-                                <div class="price" style="color: #f59e0b;">Rp 129.000</div>
-                                <p class="pricing-subtitle" style="font-weight: 600; color: #f59e0b; margin-bottom: 8px;">(Lebih hemat! Hanya Rp1.400-an per hari)</p>
-                                <p class="pricing-subtitle">Persiapan komprehensif hingga hari H dengan pemantauan progress maksimal.</p>
-                            </div>
-                            <ul class="pricing-features">
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Mode Latihan & Simulasi Berwaktu
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Penjelasan Lengkap (Halaman Skor)
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Bank Soal Tanpa Batas (Unlimited)
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Smart Mix Lengkap (Termasuk HOTS)
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Akses Semua Paket Try Out
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Bookmark Tanpa Batas (Unlimited)
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Papan Peringkat Nasional (Full Detail)
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Bank Soal HOTS & Advanced
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Analitik Titik Lemah & Kecepatan
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Bebas Iklan Banner & Watermark
-                                </li>
-                                <li>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pricing-check-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Prioritas Update Soal FR (Field Report) Hingga Tes
-                                </li>
-                            </ul>
-                            <button id="btn-tier-pro-90" class="pricing-btn-action glow-pulse-btn" type="button">Amankan Akses 90 Hari</button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Social Proof / Urgency Footer Area -->
-            <footer class="landing-footer">
-                <div class="footer-urgency">
-                    <p>"Jutaan orang memperebutkan kursi CPNS tahun ini. Jangan sampai gagal hanya karena kurang terbiasa dengan format CAT dan soal HOTS. Mulai cicil persiapanmu hari ini."</p>
-                </div>
-                <div class="footer-bottom">
-                    <p>&copy; 2026 SiapSKD. All rights reserved.</p>
+            <footer class="lp-footer">
+                <div class="lp-wrap">
+                    <span>&copy; 2026 SiapSKD</span>
+                    <nav class="lp-footer-links" aria-label="Informasi">
+                        <a href="mailto:admin@siapskd.com">admin@siapskd.com</a>
+                        <a href="privacy.html">Kebijakan privasi</a>
+                        <a href="terms.html">Syarat layanan</a>
+                    </nav>
                 </div>
             </footer>
         </div>
 
         <!-- MENU -->
         <div id="menu-screen" class="view">
-            <header>
-                <h1>SiapSKD</h1>
-                <p class="subtitle">Latihan Seleksi Kompetensi Dasar — TWK, TIU, TKP</p>
-            </header>
-            <div id="menu-upgrade-bar" class="menu-upgrade-bar">
-                <div class="menu-upgrade-content">
-                    <div class="menu-upgrade-headline-row">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="premium-rocket-icon"><path d="M4.5 16.5c-1.5 1.25-2.5 3.5-2.5 3.5s2.25-1 3.5-2.5" /><path d="M12 12 2 22l1-5 1-1 5-1z" /><path d="M12 12 22 2l-5 1-1 1-1 5z" /><circle cx="12" cy="12" r="2" /></svg>
-                        <strong>Tingkatkan Peluang Lolosmu!</strong>
+            <div class="page-grid">
+                <main class="page-main">
+                    <header class="menu-greeting">
+                        <h1 id="menu-greeting-title">Selamat datang</h1>
+                        <p id="menu-greeting-sub" class="subtitle">Latihan Seleksi Kompetensi Dasar: TWK, TIU, dan TKP.</p>
+                    </header>
+
+                    <section class="menu-section" aria-labelledby="menu-modules-title">
+                        <div class="section-title-row">
+                            <h2 id="menu-modules-title" class="section-title">Latihan per modul</h2>
+                            <span class="section-hint">Garis tegak = ambang batas</span>
+                        </div>
+                        <div id="menu-categories" class="module-list panel" role="list"></div>
+                    </section>
+
+                    <section class="menu-section" aria-labelledby="menu-tryout-title">
+                        <h2 id="menu-tryout-title" class="section-title">Simulasi try out</h2>
+                        <div id="menu-tryout"></div>
+                    </section>
+
+                    <div id="menu-ad-slot" class="menu-ad-slot hidden">
+                        <p class="ad-placeholder">Iklan, hilang di paket Pro</p>
                     </div>
-                    <p class="menu-upgrade-body">Akses ribuan soal HOTS/FR, maksimalkan fitur SmartMix, dan nikmati Try Out tanpa batas.</p>
-                </div>
-                <button class="primary-btn sm upgrade-action-btn" type="button" data-action="show-upgrade">Upgrade ke Pro (Mulai Rp49rb)</button>
-            </div>
-            <main>
-                <h3>Pilih Modul</h3>
-                <div id="menu-categories" class="menu-grid" role="list"></div>
-            </main>
-            <div id="menu-ad-slot" class="menu-ad-slot hidden">
-                <p class="ad-placeholder">Iklan — hilang di tier Premium</p>
+                </main>
+
+                <aside class="page-aside" aria-label="Ringkasan hari ini">
+                    <section id="menu-today" class="panel today-panel">
+                        <h2 class="panel-title">Hari ini</h2>
+                        <div class="stat-row">
+                            <span>Kuota soal hari ini</span>
+                            <span><b id="menu-quota-used" class="num">0</b> <span id="menu-quota-limit">/ 40</span></span>
+                        </div>
+                        <div class="quota-bar" aria-hidden="true"><span id="menu-quota-bar"></span></div>
+                        <div class="stat-row">
+                            <span>Hari berturut-turut</span>
+                            <b id="menu-streak-count" class="num">0</b>
+                        </div>
+                    </section>
+
+                    <section id="menu-upgrade-bar" class="panel menu-upgrade-bar">
+                        <h2 class="panel-title">SiapSKD Pro</h2>
+                        <ul class="dot-list">
+                            <li>Soal HOTS dan pembahasan lengkap</li>
+                            <li>Semua paket try out</li>
+                            <li>Latihan tanpa batas harian</li>
+                        </ul>
+                        <button class="secondary-btn upgrade-action-btn" type="button" data-action="show-upgrade">Lihat paket Pro</button>
+                        <p class="menu-upgrade-price">Mulai Rp49.000 untuk 30 hari</p>
+                    </section>
+                </aside>
             </div>
         </div>
 
@@ -525,17 +435,18 @@
                     <input type="number" id="session-question-count" class="auth-input session-count-input" min="1" max="35" value="15">
                     <p id="session-count-hint" class="session-count-hint">Pilih jumlah soal sesuai kuota tier Anda.</p>
                     <div class="switch-container">
-                        <span class="switch-label" style="display: inline-flex; align-items: center; gap: 4px;">
+                        <span class="switch-label">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mode-switch-icon">
                                 <path d="M12 2l2 4 4 2-4 2-2 4-2-4-4-2 4-2zM19 13l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"></path>
                             </svg>
-                            <strong>SmartMix (Soal Adaptif Otomatis)</strong>
+                            <strong>Smart Mix</strong>
                         </span>
-                        <label class="switch" aria-label="Toggle Smart Mix">
+                        <label class="switch" aria-label="Aktifkan Smart Mix">
                             <input type="checkbox" id="smart-mix-toggle" checked>
                             <span class="switch-slider"></span>
                         </label>
                     </div>
+                    <p class="smartmix-help">Campuran soal ulangan, topik lemahmu, dan soal baru, disusun dari riwayat latihanmu.</p>
                 </div>
                 <div class="mode-choice-grid">
                     <button class="mode-choice-card learning-mode" type="button" data-action="confirm-learning">
@@ -578,7 +489,7 @@
                 <p id="tryout-set-status" class="tryout-set-status"></p>
                 <div id="tryout-set-list" class="tryout-set-list"></div>
                 <div class="mode-confirmation-footer compact-footer">
-                    <button class="text-btn sm-back-btn" type="button" data-action="show-menu">← Kembali ke Menu</button>
+                    <button class="text-btn sm-back-btn" type="button" data-action="show-menu">Kembali ke menu</button>
                 </div>
             </div>
         </div>
@@ -587,46 +498,70 @@
         <div id="quiz-screen" class="view hidden">
             <div id="quiz-watermark" class="quiz-watermark hidden" aria-hidden="true">SKD DEMO · FREE TIER</div>
             <div class="quiz-shell">
-                <section class="quiz-top-panel compact">
-                    <div class="quiz-top-copy">
-                        <h2 id="quiz-module-title" class="quiz-module-title"></h2>
-                        <span id="quiz-mode-badge" class="quiz-mode-badge">Practice Mode</span>
-                    </div>
-                    <div class="quiz-top-actions">
-                        <button id="text-size-btn" class="quiz-icon-btn" type="button" aria-label="Ukuran Teks"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="monochromatic-svg"><path d="M4 19L9 5l5 14" /><path d="M6.5 14h5" /><path d="M20 14v5" /><path d="M20 16.5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0z" /></svg></button>
-                        <button id="bookmark-btn" class="quiz-icon-btn" type="button" aria-label="Bookmark Soal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="monochromatic-svg"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg></button>
-                        <button id="report-btn" class="quiz-icon-btn" type="button" aria-label="Laporkan Soal" title="Laporkan soal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="monochromatic-svg"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></button>
-                        <button id="nav-btn" class="quiz-icon-btn" type="button" aria-label="Navigasi Soal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="monochromatic-svg"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/></svg></button>
-                        <button id="quit-btn" class="quiz-icon-btn quit" type="button" aria-label="Keluar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="monochromatic-svg"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-                    </div>
-                </section>
-                <section class="quiz-progress-panel slim">
-                    <div class="quiz-progress-copy">
-                        <p id="progressText" class="quiz-progress-text">Soal 1 / 20</p>
-                        <span id="timer" class="timer-badge" aria-live="polite"></span>
+                <header class="quiz-top-panel">
+                    <div class="quiz-top-inner">
+                        <button id="quit-btn" class="quiz-icon-btn quit" type="button" aria-label="Keluar dari sesi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="monochromatic-svg"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                        <div class="quiz-top-copy">
+                            <h2 id="quiz-module-title" class="quiz-module-title"></h2>
+                            <p id="progressText" class="quiz-progress-text">Soal 1 / 20</p>
+                            <span id="quiz-mode-badge" class="quiz-mode-badge"></span>
+                        </div>
+                        <span id="timer" class="timer-badge" role="timer"></span>
+                        <div class="quiz-top-actions">
+                            <div id="quiz-more" class="quiz-more">
+                                <button id="quiz-more-btn" class="quiz-icon-btn quiz-more-toggle" type="button" aria-label="Menu lainnya" aria-haspopup="true" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="monochromatic-svg"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button>
+                                <div class="quiz-more-menu">
+                                    <button id="text-size-btn" class="quiz-icon-btn" type="button" aria-label="Ukuran teks" title="Ukuran teks"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="monochromatic-svg"><path d="M4 19L9 5l5 14"/><path d="M6.5 14h5"/><path d="M20 14v5"/><path d="M20 16.5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0z"/></svg><span class="quiz-more-label">Ukuran teks</span></button>
+                                    <button id="report-btn" class="quiz-icon-btn" type="button" aria-label="Laporkan soal" title="Laporkan soal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="monochromatic-svg"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg><span class="quiz-more-label">Laporkan soal</span></button>
+                                </div>
+                            </div>
+                            <button id="bookmark-btn" class="quiz-icon-btn" type="button" aria-label="Simpan soal ke bookmark" title="Bookmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="monochromatic-svg"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
+                            <button id="nav-btn" class="quiz-icon-btn nav-sheet-btn" type="button" aria-label="Lembar jawaban" title="Lembar jawaban"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="monochromatic-svg"><circle cx="6" cy="6" r="1.8"/><circle cx="12" cy="6" r="1.8"/><circle cx="18" cy="6" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/><circle cx="6" cy="18" r="1.8"/><circle cx="12" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></svg></button>
+                        </div>
                     </div>
                     <div class="progress-container" aria-hidden="true">
                         <div id="progressBar" class="progress-fill"></div>
                     </div>
-                </section>
-                <main class="quiz-content-scroll">
-                    <section class="card quiz-main">
-                        <h2 id="question" class="question-text"></h2>
-                        <div id="options" class="options-grid" role="radiogroup"></div>
-                        <div id="feedback" class="feedback-area hidden" aria-live="polite">
-                            <div class="feedback-header">
-                                <span class="feedback-dot"></span>
-                                <p id="feedback-text" class="feedback-result"></p>
+                </header>
+
+                <div class="quiz-layout">
+                    <main class="quiz-content-scroll">
+                        <section class="card quiz-main">
+                            <h2 id="question" class="question-text"></h2>
+                            <div id="options" class="options-grid" role="radiogroup" aria-labelledby="question"></div>
+                            <div id="feedback" class="feedback-area hidden" aria-live="polite">
+                                <div class="feedback-header">
+                                    <span class="feedback-dot"></span>
+                                    <p id="feedback-text" class="feedback-result"></p>
+                                </div>
+                                <p id="explanation" class="explanation-text"></p>
                             </div>
-                            <p id="explanation" class="explanation-text"></p>
+                        </section>
+                        <footer class="fixed-bottom-nav">
+                            <button id="prevBtn" class="nav-btn secondary" type="button">Kembali</button>
+                            <button id="doubtBtn" class="nav-btn doubt-btn" type="button" aria-pressed="false">Ragu</button>
+                            <button id="nextBtn" class="nav-btn primary" type="button">Lanjut</button>
+                        </footer>
+                    </main>
+
+                    <aside id="question-nav-panel" class="slide-panel" aria-label="Lembar jawaban">
+                        <div class="slide-panel-shell">
+                            <div class="slide-panel-header">
+                                <p class="slide-panel-title">Lembar jawaban</p>
+                                <button type="button" class="quiz-icon-btn slide-panel-close" onclick="closeQuestionPanel()" aria-label="Tutup lembar jawaban"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="monochromatic-svg"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                            </div>
+                            <p class="slide-panel-hint">Pilih nomor untuk berpindah soal.</p>
+                            <div id="slide-question-grid" class="question-grid"></div>
+                            <div id="question-grid-legend" class="question-grid-legend"></div>
+                            <div class="slide-panel-stats">
+                                <span id="panel-answered-count" class="nav-chip">Terjawab 0</span>
+                                <span id="panel-flagged-count" class="nav-chip flagged">Ragu 0</span>
+                                <span id="panel-remaining-count" class="nav-chip">Tersisa 0</span>
+                            </div>
+                            <button id="panel-submit-btn" class="secondary-btn panel-submit-btn hidden" type="button">Submit ujian</button>
                         </div>
-                    </section>
-                </main>
-                <footer class="fixed-bottom-nav">
-                    <button id="prevBtn" class="nav-btn secondary" type="button">← Kembali</button>
-                    <button id="doubtBtn" class="nav-btn doubt-btn" type="button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="monochromatic-svg button-icon"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Ragu</button>
-                    <button id="nextBtn" class="nav-btn primary" type="button">Lanjut →</button>
-                </footer>
+                    </aside>
+                </div>
             </div>
         </div>
 
@@ -649,81 +584,70 @@
             </div>
         </div>
 
-        <div id="question-nav-panel" class="slide-panel" aria-label="Navigasi soal">
-            <div class="slide-panel-shell">
-                <div class="slide-panel-header">
-                    <p class="slide-panel-title">Navigasi Soal</p>
-                    <button type="button" class="text-btn" onclick="closeQuestionPanel()">✕</button>
-                </div>
-                <div class="slide-panel-stats">
-                    <span id="panel-answered-count" class="nav-chip">Terjawab 0</span>
-                    <span id="panel-flagged-count" class="nav-chip flagged">Ragu 0</span>
-                    <span id="panel-remaining-count" class="nav-chip">Tersisa 0</span>
-                </div>
-                <div id="slide-question-grid" class="question-grid"></div>
-            </div>
-        </div>
-
         <!-- RESULTS -->
         <div id="results-screen" class="view hidden">
             <main class="card results-panel">
-                <section class="results-header">
-                    <div>
-                        <p class="results-eyebrow">Hasil Ujian</p>
-                        <h1 id="quiz-title-summary">Modul Selesai</h1>
+                <header class="results-header">
+                    <p class="results-eyebrow">Hasil latihan</p>
+                    <h1 id="quiz-title-summary">Modul selesai</h1>
+                </header>
+
+                <section class="results-score-block" aria-label="Akurasi">
+                    <div class="score-figure">
+                        <span id="final-score" class="score-value num">0%</span>
+                        <span class="score-label">akurasi</span>
                     </div>
-                </section>
-                <div class="results-score-block">
-                    <div class="score-circle-container">
-                        <svg class="score-svg" viewBox="0 0 100 100">
-                            <circle class="score-bg-ring" cx="50" cy="50" r="44"></circle>
-                            <circle id="score-progress-ring" class="score-progress-ring" cx="50" cy="50" r="44"></circle>
-                        </svg>
-                        <div class="score-circle-text">
-                            <span id="final-score">0%</span>
-                            <span class="score-label">AKURASI</span>
-                        </div>
+                    <div class="score-bar" aria-hidden="true">
+                        <span id="score-bar-fill" class="score-bar-fill"></span>
+                        <span id="score-bar-pg" class="score-bar-pg"></span>
                     </div>
+                    <p id="score-bar-legend" class="score-bar-legend"></p>
                     <p id="results-performance-text" class="results-performance-text"></p>
-                </div>
+                </section>
+
+                <div id="results-smartmix" class="results-smartmix hidden" aria-live="polite"></div>
+
                 <div class="results-metrics-grid">
                     <div class="metric-grid-card success">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="metric-icon"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                        <div class="metric-info">
-                            <span class="metric-title">Benar</span>
-                            <strong id="results-correct-count">0</strong>
-                        </div>
+                        <span class="metric-title">Benar</span>
+                        <strong id="results-correct-count" class="num">0</strong>
                     </div>
                     <div class="metric-grid-card danger">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="metric-icon"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-                        <div class="metric-info">
-                            <span class="metric-title">Salah</span>
-                            <strong id="results-incorrect-count">0</strong>
-                        </div>
+                        <span class="metric-title">Salah</span>
+                        <strong id="results-incorrect-count" class="num">0</strong>
                     </div>
                     <div class="metric-grid-card muted">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="metric-icon"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-                        <div class="metric-info">
-                            <span class="metric-title">Kosong</span>
-                            <strong id="results-unanswered-count">0</strong>
-                        </div>
+                        <span class="metric-title">Kosong</span>
+                        <strong id="results-unanswered-count" class="num">0</strong>
                     </div>
                 </div>
-                <div id="results-pacing-section" class="results-pacing-section"></div>
-                <div class="results-actions">
-                    <button id="review-toggle-btn" class="primary-btn" type="button">Lihat Pembahasan</button>
-                    <button class="secondary-btn" type="button" data-action="show-menu">Kembali ke Menu</button>
-                </div>
 
+                <section class="results-sheet" aria-labelledby="results-sheet-title">
+                    <h2 id="results-sheet-title" class="section-title">Lembar jawaban</h2>
+                    <p id="results-sheet-hint" class="section-hint">Pilih nomor untuk membuka pembahasannya.</p>
+                    <div id="results-sheet-grid" class="question-grid"></div>
+                    <div class="question-grid-legend">
+                        <span><i class="lg-correct"></i>Benar</span>
+                        <span><i class="lg-incorrect"></i>Salah</span>
+                        <span><i class="lg-empty"></i>Kosong</span>
+                    </div>
+                </section>
+
+                <div id="results-pacing-section" class="results-pacing-section"></div>
+
+                <div class="results-actions">
+                    <button id="review-toggle-btn" class="primary-btn" type="button">Lihat pembahasan</button>
+                    <button class="secondary-btn" type="button" data-action="show-menu">Kembali ke menu</button>
+                </div>
             </main>
         </div>
 
         <!-- PROGRESS -->
         <div id="progress-screen" class="view hidden">
             <main class="card">
-                <header>
-                    <h2>Progres Belajar</h2>
-                    <button class="text-btn" type="button" data-action="show-menu">← Menu</button>
+                <header class="page-header">
+                    <h1>Progres belajar</h1>
+                    <button class="text-btn back-btn" type="button" data-action="show-menu">Kembali ke menu</button>
                 </header>
                 <section id="progress-basic">
                     <h3>Ringkasan Modul</h3>
@@ -740,7 +664,7 @@
                 <section id="progress-leaderboard-section" class="progress-leaderboard-section">
                     <div class="leaderboard-header-row">
                         <h3>Peringkat Nasional</h3>
-                        <select id="leaderboard-module-select" class="compact-select" style="display: none;">
+                        <select id="leaderboard-module-select" class="compact-select hidden" aria-label="Kategori peringkat">
                             <option value="twk">TWK</option>
                             <option value="tiu">TIU</option>
                             <option value="tkp">TKP</option>
@@ -755,10 +679,10 @@
         <!-- BOOKMARKS -->
         <div id="bookmarks-screen" class="view hidden">
             <main class="card">
-                <header>
-                    <h2>Bookmark</h2>
+                <header class="page-header">
+                    <h1>Bookmark</h1>
                     <span id="bookmarks-cap" class="quota-chip"></span>
-                    <button class="text-btn" type="button" data-action="show-menu">← Menu</button>
+                    <button class="text-btn back-btn" type="button" data-action="show-menu">Kembali ke menu</button>
                 </header>
                 <div id="bookmarks-list" class="bookmarks-list"></div>
             </main>
@@ -767,20 +691,12 @@
         <!-- PROFILE -->
         <div id="profile-screen" class="view hidden">
             <main class="card profile-panel">
-                <header class="profile-header">
-                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                        <div class="mode-confirmation-header" style="margin-bottom: 0;">
-                            <div class="mode-confirmation-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="monochromatic-svg"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                            </div>
-                            <div class="mode-confirmation-copy">
-                                <p class="mode-confirmation-eyebrow">PENGATURAN AKUN</p>
-                                <h2>Profil</h2>
-                            </div>
-                        </div>
-                        <button class="text-btn" type="button" data-action="show-menu">← Menu</button>
+                <header class="page-header profile-header">
+                    <div>
+                        <h1>Profil</h1>
+                        <p class="profile-description">Atur formasi tujuanmu agar target passing grade menyesuaikan otomatis.</p>
                     </div>
-                    <p class="profile-description">Fokuskan belajarmu. Atur formasi impianmu agar sistem dapat menyesuaikan target Passing Grade secara otomatis.</p>
+                    <button class="text-btn back-btn" type="button" data-action="show-menu">Kembali ke menu</button>
                 </header>
                 
                 <!-- Account Tier Card -->
@@ -801,10 +717,10 @@
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="monochromatic-svg profile-icon"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="9" y1="22" x2="9" y2="16"/><line x1="15" y1="22" x2="15" y2="16"/><line x1="9" y1="16" x2="15" y2="16"/><path d="M8 6h2v2H8zm6 0h2v2h-2zm-6 4h2v2H8zm6 0h2v2h-2z"/></svg>
                             <span>Instansi Tujuan</span>
                         </label>
-                        <select id="profile-instansi" class="auth-input" style="margin-bottom: 0;">
+                        <select id="profile-instansi" class="auth-input">
                             <option value="" disabled selected>Memuat daftar instansi...</option>
                         </select>
-                        <input type="text" id="profile-instansi-custom" class="auth-input profile-input-custom" style="display: none; margin-bottom: 0;" placeholder="Ketik nama instansi lengkap Anda...">
+                        <input type="text" id="profile-instansi-custom" class="auth-input profile-input-custom hidden" placeholder="Ketik nama instansi lengkap Anda...">
                     </div>
 
                     <div class="profile-form-group">
@@ -812,10 +728,10 @@
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="monochromatic-svg profile-icon"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
                             <span>Jabatan / Formasi</span>
                         </label>
-                        <select id="profile-jabatan" class="auth-input" style="margin-bottom: 0;">
+                        <select id="profile-jabatan" class="auth-input">
                             <option value="" disabled selected>Memuat daftar jabatan...</option>
                         </select>
-                        <input type="text" id="profile-jabatan-custom" class="auth-input profile-input-custom" style="display: none; margin-bottom: 0;" placeholder="Ketik nama jabatan/formasi lengkap Anda...">
+                        <input type="text" id="profile-jabatan-custom" class="auth-input profile-input-custom hidden" placeholder="Ketik nama jabatan/formasi lengkap Anda...">
                     </div>
 
                     <div class="profile-form-group">
@@ -823,7 +739,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="monochromatic-svg profile-icon"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                             <span>Jalur Pendaftaran</span>
                         </label>
-                        <select id="profile-jalur" class="auth-input" style="margin-bottom: 0;">
+                        <select id="profile-jalur" class="auth-input">
                             <option value="umum">Umum</option>
                             <option value="cumlaude">Cumlaude (Lulusan Terbaik)</option>
                             <option value="disabilitas">Disabilitas</option>
@@ -854,12 +770,10 @@
                 </div>
 
                 <!-- Save Action -->
-                <div class="profile-actions" style="margin-top: 8px;">
+                <div class="profile-actions">
                     <button id="profile-save-btn" class="primary-btn" type="button">
-                        <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="monochromatic-svg"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-                            <span>Simpan Formasi</span>
-                        </div>
+                            <span>Simpan formasi</span>
                     </button>
                 </div>
             </main>
@@ -868,13 +782,13 @@
         <!-- UPGRADE -->
         <div id="upgrade-screen" class="view hidden">
             <main class="card upgrade-panel">
-                <header class="upgrade-header">
-                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                        <span style="font-size: 0.85rem; font-weight: 800; text-transform: uppercase; color: var(--primary); letter-spacing: 0.05em;">Akses Premium</span>
-                        <button class="text-btn" type="button" data-action="show-menu">← Menu</button>
+                <header class="page-header upgrade-header">
+                    <div>
+                        <p class="page-kicker">Akses Pro</p>
+                        <h1>Maksimalkan persiapan SKD-mu</h1>
+                        <p class="upgrade-subtitle">Buka akses penuh ke soal HOTS, analitik kelemahan, dan semua paket try out.</p>
                     </div>
-                    <h2>Maksimalkan Persiapan SKD Anda.</h2>
-                    <p class="upgrade-subtitle">Buka akses penuh ke ribuan soal HOTS, fitur analitik mendalam, dan simulasi ujian tanpa batas.</p>
+                    <button class="text-btn back-btn" type="button" data-action="show-menu">Kembali ke menu</button>
                 </header>
                 <div class="upgrade-features-list">
                     <div class="upgrade-feature-item">
@@ -940,7 +854,7 @@
             <main class="card checkout-panel">
                 <header class="checkout-header-bar">
                     <h2>Checkout Premium</h2>
-                    <button class="text-btn back-to-upgrade-btn" type="button" data-action="close-payment">← Batal</button>
+                    <button class="text-btn back-to-upgrade-btn" type="button" data-action="close-payment">Batal</button>
                 </header>
                 <div class="checkout-layout">
                     <!-- Left Column: Plan details and trust -->
@@ -1013,7 +927,7 @@
                 <div class="success-onboarding-container">
                     <!-- Card 1 -->
                     <div class="success-onboarding-card">
-                        <div class="success-card-icon-wrapper" style="color: #60a5fa; background: rgba(96, 165, 250, 0.12);">
+                        <div class="success-card-icon-wrapper">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="success-card-icon">
                                 <line x1="18" y1="20" x2="18" y2="10"></line>
                                 <line x1="12" y1="20" x2="12" y2="4"></line>
@@ -1028,7 +942,7 @@
 
                     <!-- Card 2 -->
                     <div class="success-onboarding-card">
-                        <div class="success-card-icon-wrapper" style="color: #f59e0b; background: rgba(245, 158, 11, 0.12);">
+                        <div class="success-card-icon-wrapper">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="success-card-icon">
                                 <circle cx="12" cy="12" r="10"></circle>
                                 <circle cx="12" cy="12" r="6"></circle>
@@ -1043,7 +957,7 @@
 
                     <!-- Card 3 -->
                     <div class="success-onboarding-card">
-                        <div class="success-card-icon-wrapper" style="color: #a78bfa; background: rgba(167, 139, 250, 0.12);">
+                        <div class="success-card-icon-wrapper">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="success-card-icon">
                                 <circle cx="12" cy="12" r="10"></circle>
                                 <polyline points="12 6 12 12 16 14"></polyline>
@@ -1059,7 +973,7 @@
                 <!-- Actions -->
                 <div class="success-actions">
                     <button class="primary-btn success-cta-btn" type="button" data-action="show-menu">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="btn-rocket-icon" style="width: 18px; height: 18px; margin-right: 8px; display: inline-block; vertical-align: text-bottom;">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="btn-rocket-icon">
                             <path d="M4.5 16.5c-1.5 1.25-2.5 3.5-2.5 3.5s2.25-1 3.5-2.5M14 2c1.7 1.7 1.7 4.5 0 6.2M9 12c-1.7-1.7-1.7-4.5 0-6.2M22 2l-6 6M2 22l6-6M9 12l2 2 4-4M19 5l-4.24 4.24M14.76 9.24L10.5 13.5"/>
                         </svg>
                         Mulai Sesi Pro Pertamamu
@@ -1126,7 +1040,7 @@
                 <p class="paywall-modal-copy">Sayang banget kalau berhenti di sini! Daftar akun gratis (hanya 30 detik) untuk langsung lanjut ke soal berikutnya, dapatkan kuota 40 soal/hari, dan simpan riwayat skormu.</p>
                 <div class="paywall-action-stack">
                     <button id="paywall-signup-btn" class="primary-btn guest-free-btn-style" type="button">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="monochromatic-svg button-icon" style="width: 16px; height: 16px; margin-right: 6px; display: inline-block; vertical-align: text-bottom;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="monochromatic-svg button-icon"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
                         Daftar Akun Gratis
                     </button>
                     <button id="paywall-results-btn" class="secondary-btn" type="button">Akhiri & Lihat Pembahasan</button>
@@ -1164,40 +1078,6 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const timerEl = document.getElementById('early-bird-timer');
-            if (!timerEl) return;
-            const FORTY_EIGHT_HOURS = 48 * 60 * 60 * 1000;
-            let targetTime = localStorage.getItem('earlyBirdTarget');
-            const now = Date.now();
-            
-            if (!targetTime || now > targetTime) {
-                targetTime = now + FORTY_EIGHT_HOURS;
-                localStorage.setItem('earlyBirdTarget', targetTime);
-            }
-            
-            function updateTimer() {
-                const currentTime = Date.now();
-                let diff = targetTime - currentTime;
-                
-                if (diff <= 0) {
-                    targetTime = currentTime + FORTY_EIGHT_HOURS;
-                    localStorage.setItem('earlyBirdTarget', targetTime);
-                    diff = FORTY_EIGHT_HOURS;
-                }
-                
-                const h = Math.floor(diff / (1000 * 60 * 60));
-                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                const s = Math.floor((diff % (1000 * 60)) / 1000);
-                
-                timerEl.textContent = `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-                requestAnimationFrame(updateTimer);
-            }
-            
-            updateTimer();
-        });
-    </script>
 </body>
 
 </html>
