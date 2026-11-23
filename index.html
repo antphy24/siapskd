@@ -27,19 +27,20 @@
 
       gtag('config', 'G-4SQWDV85TD');
     </script>
-  <script type="module" crossorigin src="/assets/main-BxbgIwYS.js"></script>
+  <script type="module" crossorigin src="/assets/main-UMq7DlER.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-DK3Fl9T5.js">
   <link rel="modulepreload" crossorigin href="/assets/constants-AZjBsbNL.js">
   <link rel="modulepreload" crossorigin href="/assets/storage-CBioznDW.js">
-  <link rel="modulepreload" crossorigin href="/assets/components-BwIgmB2N.js">
+  <link rel="modulepreload" crossorigin href="/assets/components-C4VE89gE.js">
   <link rel="modulepreload" crossorigin href="/assets/state-Bk8pjw9M.js">
   <link rel="modulepreload" crossorigin href="/assets/supabase-client-pk60BGne.js">
   <link rel="modulepreload" crossorigin href="/assets/tiers-Dk6BAAYH.js">
-  <link rel="modulepreload" crossorigin href="/assets/reportDialog-CLQvLwb7.js">
-  <link rel="modulepreload" crossorigin href="/assets/answerSheet-B2JKJAYt.js">
-  <link rel="modulepreload" crossorigin href="/assets/engine-C2nWJ4IU.js">
-  <link rel="modulepreload" crossorigin href="/assets/test-gIjfl1iF.js">
-  <link rel="stylesheet" crossorigin href="/assets/style-Y8ILw8Sh.css">
+  <link rel="modulepreload" crossorigin href="/assets/reportDialog-DBLhVavh.js">
+  <link rel="modulepreload" crossorigin href="/assets/preload-helper-BLdHbfdN.js">
+  <link rel="modulepreload" crossorigin href="/assets/answerSheet-CHQSUZrt.js">
+  <link rel="modulepreload" crossorigin href="/assets/engine-u5Fy35uh.js">
+  <link rel="modulepreload" crossorigin href="/assets/test-DsS6NCNE.js">
+  <link rel="stylesheet" crossorigin href="/assets/style-gKjc911-.css">
 </head>
 
 <body>
@@ -95,6 +96,7 @@
                     <button class="nav-link-btn" type="button" data-action="show-menu">Beranda</button>
                     <button class="nav-link-btn" type="button" data-action="show-progress">Progres</button>
                     <button class="nav-link-btn" type="button" data-action="show-bookmarks">Bookmark</button>
+                    <button class="nav-link-btn" type="button" data-action="show-sections">Kelas</button>
                     <button class="nav-link-btn upgrade-nav-btn" type="button" data-action="show-upgrade">Upgrade</button>
                 </nav>
 
@@ -686,6 +688,30 @@
                 </header>
                 <div id="bookmarks-list" class="bookmarks-list"></div>
             </main>
+        </div>
+
+        <!-- KELAS (class sections) -->
+        <div id="sections-screen" class="view hidden">
+            <main class="card sections-page">
+                <header class="page-header">
+                    <div>
+                        <h1>Kelas</h1>
+                        <p>Tes dari gurumu. Gabung sekali dengan kode kelas, setelah itu akunmu terhubung ke kelas.</p>
+                    </div>
+                    <button class="text-btn back-btn" type="button" data-action="show-menu">Kembali ke menu</button>
+                </header>
+                <div id="sections-join"></div>
+                <div id="sections-list" class="sections-list"></div>
+                <div id="sections-admin" class="hidden"></div>
+            </main>
+        </div>
+
+        <div id="section-test-screen" class="view hidden">
+            <div id="section-test-root"></div>
+        </div>
+
+        <div id="section-result-screen" class="view hidden">
+            <main id="section-result-root" class="card sections-page"></main>
         </div>
 
         <!-- PROFILE -->
