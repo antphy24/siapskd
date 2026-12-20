@@ -1,1 +1,0 @@
-export{i as showResult}from"./student-DcYx_SEr.js";
