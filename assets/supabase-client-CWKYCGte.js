@@ -1,0 +1,1 @@
+function e(){return window.supabase.createClient(`https://avdjxrboljaxztqxzikj.supabase.co`,`sb_publishable_y560DluG_T-iYePdx5iOpQ_sr6Po4cZ`)}var t=null;function n(){return t||=e(),t}export{n as t};
