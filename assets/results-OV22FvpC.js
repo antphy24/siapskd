@@ -1,0 +1,1 @@
+export{i as showResult}from"./student-CCCrmsZ5.js";
