@@ -1,1 +1,0 @@
-export{i as showResult}from"./student-l8GGtV-U.js";
