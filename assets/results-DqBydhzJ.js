@@ -1,0 +1,1 @@
+export{i as showResult}from"./student-CEeF6fQ4.js";
